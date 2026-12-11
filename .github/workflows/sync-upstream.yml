@@ -3,7 +3,7 @@ name: Sync upstream mm2d3d/lite feeds
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 */6 * * *'
+    - cron: '*/30 * * * *'
 
 permissions:
   contents: write
