@@ -1,0 +1,30 @@
+name: Sync upstream mm2d3d/lite feeds
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 */6 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Mirror upstream feeds
+        run: |
+          for f in hub.json soco.json yyzb.json mmtv.json cktv.json hoofoot.json loungsan.json old_hoofoot.json; do
+            curl --fail --location --retry 3 --silent --show-error \
+              "https://raw.githubusercontent.com/mm2d3d/lite/main/$f" \
+              --output "$f"
+          done
+      - name: Commit refreshed feeds
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add hub.json soco.json yyzb.json mmtv.json cktv.json hoofoot.json loungsan.json old_hoofoot.json
+          git diff --cached --quiet || git commit -m 'chore: sync upstream mm2d3d/lite feeds'
+          git push
