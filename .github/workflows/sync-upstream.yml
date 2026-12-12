@@ -18,7 +18,7 @@ jobs:
         run: |
           for f in hub.json soco.json yyzb.json mmtv.json cktv.json hoofoot.json loungsan.json old_hoofoot.json; do
             curl --fail --location --retry 3 --silent --show-error \
-              "https://raw.githubusercontent.com/mm2d3d/lite/main/$f" \
+              "https://raw.githubusercontent.com/mm2d3d/lite/main/$f?sync=$(date +%s)" \
               --output "$f"
           done
       - name: Commit refreshed feeds
