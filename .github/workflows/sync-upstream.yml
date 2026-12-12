@@ -28,3 +28,4 @@ jobs:
           git add hub.json soco.json yyzb.json mmtv.json cktv.json hoofoot.json loungsan.json old_hoofoot.json
           git diff --cached --quiet || git commit -m 'chore: sync upstream mm2d3d/lite feeds'
           git push
+# re-register schedule 2026-12-12
